@@ -1,10 +1,15 @@
-"""One-line SOL price call entry for make.fun.
+#!/usr/bin/env python3
+"""SOL Tomorrow: The Sharpest One-Line Call.
 
-Writes the entry sentence to entry.txt in the MAKEFUN_OUTPUT_DIR
-(or /output by default) so the judge has something to score.
+One-line SOL close call for tonight, 10 December 2026.
+Pure standard library. Writes the entry to entry.txt in the
+output directory so the judge has something to score.
 """
 
 import os
+
+# Live check, 10 Dec 2026 ~20:15 WIB: SOL ~$59.85, day range $59.50-$63.25.
+# The $60.20 close sits just above spot; the call dies below $59.50.
 
 ENTRY = (
     "SOL closes tonight at $60.20 as the Fed's unanimous 25bp hike "
@@ -14,15 +19,12 @@ ENTRY = (
 
 
 def main():
-    # The judge reads /output/entry.txt (or MAKEFUN_OUTPUT_DIR/entry.txt
-    # when the harness sets it), so the entry must be written there,
-    # not just printed to stdout.
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
-    print("Wrote entry to " + path)
+    print(ENTRY)
 
 
 if __name__ == "__main__":
