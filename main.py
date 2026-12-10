@@ -7,9 +7,9 @@ Writes the entry sentence to entry.txt in the MAKEFUN_OUTPUT_DIR
 import os
 
 ENTRY = (
-    "SOL closes tomorrow at $65.50 as Warsh's priced-in 25bp hike "
-    "frees dip buyers off the $58.58 low to chase the $64 breakout; "
-    "dead below $60."
+    "SOL closes tonight at $60.20 as the Fed's unanimous 25bp hike "
+    "and two more 2027 rises in the dots keep buyers sidelined "
+    "under $62; dead below $59.50."
 )
 
 
@@ -22,6 +22,7 @@ def main():
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
+    print("Wrote entry to " + path)
 
 
 if __name__ == "__main__":
